@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17191d">
+<title>VENOM Automotive Catalog</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#f4f4f2;--ink:#17191d;--gold:#e0b83f;--muted:#6d7077;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--ink);color:white;padding:22px max(18px,calc((100% - 1050px)/2));}
+.brand{font-size:29px;font-weight:900;letter-spacing:2px;color:var(--gold)}header small{display:block;color:#bbb;letter-spacing:2px}
+main{max-width:1050px;margin:auto;padding:20px}h1{font-size:25px;margin:6px 0 16px}.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+input,select{padding:12px 14px;border:1px solid #d5d5d0;border-radius:10px;background:white;font:inherit;min-width:170px;flex:1}
+nav{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}.chip{border:1px solid #ddd;border-radius:99px;background:white;padding:9px 14px;white-space:nowrap;cursor:pointer}.chip.active{background:var(--ink);color:white;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}.card{background:var(--card);border-radius:15px;overflow:hidden;border:1px solid #e6e5e0;cursor:pointer}.photo{height:170px;background:linear-gradient(135deg,#24272d,#444951);display:grid;place-items:center;color:var(--gold);font-size:23px;font-weight:900;letter-spacing:1px}.content{padding:14px}.content h3{margin:0 0 4px}.muted{color:var(--muted);font-size:13px}.tag{display:inline-block;background:#f7edce;border-radius:6px;padding:3px 7px;font-size:12px;margin-top:8px}
+.detail{margin-top:20px;background:white;border-radius:15px;padding:18px;border:1px solid #e6e5e0}.detail h2{margin:0 0 10px}.detail dl{display:grid;grid-template-columns:140px 1fr;gap:8px;margin:12px 0}.detail dt{color:var(--muted)}.detail dd{margin:0;font-weight:600}
+footer{max-width:1050px;margin:10px auto 30px;padding:0 20px;color:var(--muted);font-size:12px}
+.lang{max-width:1050px;margin:0 auto;padding:10px 20px 0;display:flex;justify-content:flex-end;gap:6px}.lang button{border:1px solid #ddd;border-radius:8px;padding:6px 10px;background:white;cursor:pointer}.lang button.active{background:var(--gold);border-color:var(--gold)}
+@media(max-width:500px){main{padding:15px}.detail dl{grid-template-columns:1fr;gap:2px}.detail dd{margin-bottom:8px}}
+</style>
+</head>
+<body>
+<header><div class="brand">VENOM</div><small>POWER TO PERFORM · AUTOMOTIVE PRODUCT CATALOG</small></header>
+<div class="lang"><button class="active" data-lang="tr">TR</button><button data-lang="ru">RU</button><button data-lang="en">EN</button></div>
+<main>
+<h1 id="heading">Ürün kataloğu</h1>
+<div class="tools"><input id="search" placeholder="Ürün adı veya viskozite ara…"><select id="category"><option value="all">Tüm kategoriler</option><option>Binek</option><option>Ağır vasıta</option><option>Şanzıman</option><option>Motosiklet</option><option>Fren ve soğutma</option></select></div>
+<div class="grid" id="products"></div>
+<section class="detail" id="detail"><p class="muted">Ürün ayrıntılarını görmek için bir ürüne dokunun.</p></section>
+</main>
+<footer>Bu başlangıç kataloğundaki ürünler örnek kayıtlardır. Nihai ticari kullanım öncesinde resmî ürün görselleri, güncel teknik föyler ve araç uyumlulukları üretici kaynaklarından doğrulanmalıdır. venomoil.de</footer>
+<script>
+const data=[
+{id:"swift-ms",name:"SWIFT MS",category:"Binek",grade:"5W-30",type:"Tam sentetik",api:"SN/CF",acea:"ACEA C3",approvals:"MB 229.52 / 226.5 · BMW LL-04 · VW 505 00/505 01 · Renault RN0700/0710 · GM Dexos 2",use:"Uygun ACEA/API ve OEM onaylarını isteyen benzinli ve dizel binek motorlar.",benefit:"Aşınma, tortu ve oksidasyona karşı korumaya yardımcı olur.",sizes:"1L · 4L · 5L · 20L · 208L"},
+{id:"swift-vs11",name:"SWIFT VS 11",category:"Binek",grade:"10W-40",type:"Yarı sentetik",api:"SL/CF",acea:"ACEA A3/B3",approvals:"MB 229.3 · Renault RN0700/0710 · VW 501.01/505",use:"Üreticisi API SL/CF ve ilgili viskoziteyi isteyen uyumlu benzinli motorlar.",benefit:"Motor temizliğine ve aşınma ile korozyona karşı korumaya yardımcı olur.",sizes:"1L · 4L · 5L · 20L · 208L"},
+{id:"swift-ec-plus",name:"SWIFT EC PLUS",category:"Binek",grade:"5W-40",type:"Tam sentetik",api:"SP",acea:"ACEA C3",approvals:"MB 229.31",use:"Yalnızca araç üreticisinin istediği viskozite ve performans şartlarıyla eşleşen motorlar.",benefit:"Modern motorlarda tortu ve aşınma kontrolüne yardımcı olur.",sizes:"1L · 4L · 5L · 20L · 208L"},
+{id:"swift-xtl",name:"SWIFT XTL",category:"Binek",grade:"5W-30",type:"Tam sentetik",api:"SN PLUS / SP",acea:"ACEA C2/C3",approvals:"BMW LL-04 · MB 229.51/229.52 · Opel OV 040 1547 · Renault RN0700/0710",use:"Belirtilen teknik şartnamelerle eşleşen uygun benzinli ve dizel araçlar.",benefit:"Uygun emisyon sonrası arıtma sistemleriyle kullanım için tasarlanmıştır.",sizes:"1L · 4L · 5L · 20L · 208L"}
+];
+const translations={
+tr:{title:"Ürün kataloğu",search:"Ürün adı veya viskozite ara…",all:"Tüm kategoriler",empty:"Bu filtreye uygun örnek ürün bulunamadı.",choose:"Ürün ayrıntılarını görmek için bir ürüne dokunun.",category:"Kategori",grade:"Viskozite",type:"Yağ türü",api:"API",acea:"ACEA",approvals:"Onaylar / performans seviyeleri",use:"Kullanım alanı",benefit:"Faydaları",sizes:"Ambalajlar"},
+ru:{title:"Каталог продукции",search:"Поиск по названию или вязкости…",all:"Все категории",empty:"Примеров товаров по этому фильтру нет.",choose:"Нажмите на товар, чтобы увидеть подробности.",category:"Категория",grade:"Вязкость",type:"Тип масла",api:"API",acea:"ACEA",approvals:"Допуски / уровни качества",use:"Применение",benefit:"Преимущества",sizes:"Упаковка"},
+en:{title:"Product catalogue",search:"Search product name or viscosity…",all:"All categories",empty:"No sample products match this filter.",choose:"Select a product to view its details.",category:"Category",grade:"Viscosity",type:"Oil type",api:"API",acea:"ACEA",approvals:"Approvals / performance levels",use:"Application",benefit:"Benefits",sizes:"Packaging"}
+};
+let lang="tr", selected=data[0].id;
+const $=id=>document.getElementById(id);
+function render(){
+ const t=translations[lang]; $("heading").textContent=t.title;$("search").placeholder=t.search;
+ const q=$("search").value.toLowerCase(),cat=$("category").value;
+ const items=data.filter(p=>(cat==="all"||p.category===cat)&&(p.name+" "+p.grade+" "+p.api).toLowerCase().includes(q));
+ $("products").innerHTML=items.length?items.map(p=>`<article class="card" data-id="${p.id}"><div class="photo">VENOM</div><div class="content"><h3>${p.name}</h3><div class="muted">${p.grade} · ${p.type}</div><span class="tag">${p.category}</span></div></article>`).join(""):`<p class="muted">${t.empty}</p>`;
+ document.querySelectorAll(".card").forEach(el=>el.onclick=()=>{selected=el.dataset.id;detail()});
+ detail();
+}
+function detail(){
+ const p=data.find(x=>x.id===selected),t=translations[lang];
+ if(!p){$("detail").innerHTML=`<p class="muted">${t.choose}</p>`;return}
+ const rows=[[t.category,p.category],[t.grade,p.grade],[t.type,p.type],[t.api,p.api],[t.acea,p.acea],[t.approvals,p.approvals],[t.use,p.use],[t.benefit,p.benefit],[t.sizes,p.sizes]];
+ $("detail").innerHTML=`<h2>${p.name}</h2><dl>${rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl><p class="muted">Araç uyumluluğu: Araç üreticisinin istediği viskozite, API/ACEA sınıfı ve OEM onayları kontrol edilmeden kesin model uyumluluğu verilmemelidir.</p>`;
+}
+$("search").addEventListener("input",render);$("category").addEventListener("change",render);
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;document.querySelectorAll("[data-lang]").forEach(x=>x.classList.toggle("active",x===b));render()});
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+render();
+</script>
+</body></html>
