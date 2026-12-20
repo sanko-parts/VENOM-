@@ -1,0 +1,9 @@
+{
+  "name": "VENOM Automotive Catalog",
+  "short_name": "VENOM Catalog",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f4f2",
+  "theme_color": "#17191d",
+  "description": "Trilingual automotive product catalogue starter"
+}
